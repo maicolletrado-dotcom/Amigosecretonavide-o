@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto · Novena de Navidad</title>
+<meta name="description" content="Amigo secreto en la novena de Navidad: inscríbete, deja tu lista de deseos y descubre a quién te toca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f5ecdc; --papel2:#efe2cb; --tinta:#2b1b14; --suave:#6b5547;
+    --vino:#8e1b2c; --vino2:#6d1220; --oro:#c9952f; --oro2:#e8c26a;
+    --pino:#1f4b3b; --noche:#191d36; --linea:#d9c6a5; --ok:#2f6b4c;
+    --radio:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--papel);color:var(--tinta);
+    font:16px/1.55 "Work Sans",system-ui,sans-serif;
+    background-image:radial-gradient(rgba(140,100,50,.07) 1px,transparent 1px);
+    background-size:5px 5px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+  button,input,select{font:inherit;color:inherit}
+  img{max-width:100%}
+
+  /* --- cabecera nocturna con velitas --- */
+  header.cielo{background:var(--noche);color:var(--papel);position:relative;overflow:hidden;
+    padding:28px 20px 0}
+  header.cielo::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent 51%),
+      radial-gradient(1px 1px at 33% 12%,#fff6 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 30%,#fff7 50%,transparent 51%),
+      radial-gradient(1px 1px at 76% 14%,#fff8 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 34%,#fff6 50%,transparent 51%),
+      radial-gradient(1px 1px at 46% 48%,#fff5 50%,transparent 51%);
+    pointer-events:none}
+  .envoltura{max-width:980px;margin:0 auto;position:relative}
+  .sello{display:inline-flex;gap:8px;align-items:center;border:1px solid #c9952f88;color:var(--oro2);
+    border-radius:99px;padding:4px 12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  header.cielo h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;margin:16px 0 6px;letter-spacing:-.01em}
+  header.cielo h1 em{font-style:italic;font-weight:400;color:var(--oro2)}
+  .sub-hero{color:#e9dcc5;max-width:560px;margin:0 0 22px}
+  .datos-evento{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .dato{background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;min-width:140px}
+  .dato small{display:block;color:var(--oro2);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  .dato b{font-weight:600}
+  .velitas{display:flex;justify-content:space-between;align-items:flex-end;gap:4px;height:64px;
+    max-width:980px;margin:0 auto;padding:0 6px}
+  .vela{width:12px;border-radius:3px 3px 0 0;position:relative;background:linear-gradient(90deg,#f1e6d0,#fff9ee 40%,#e2d2b4)}
+  .vela::before{content:"";position:absolute;left:50%;top:-15px;width:9px;height:14px;margin-left:-4.5px;
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 18%,#ffd36b 35%,#ff8a1f 70%,transparent 72%);
+    filter:drop-shadow(0 0 6px #ffb84d);animation:llama 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+  .vela:nth-child(3n)::before{animation-duration:1.2s}
+  .vela:nth-child(4n+1)::before{animation-duration:2s}
+  .vela:nth-child(odd){background:linear-gradient(90deg,#b8202f,#d8384a 40%,#8e1b2c)}
+  .vela:nth-child(5n){background:linear-gradient(90deg,#1f6b4f,#2e8a66 40%,#1f4b3b)}
+  @keyframes llama{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.85,1.12) rotate(3deg)}}
+
+  /* --- pestañas --- */
+  nav.pestanas{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea)}
+  nav.pestanas .envoltura{display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+  .tab{background:none;border:0;padding:15px 14px 13px;cursor:pointer;color:var(--suave);font-weight:600;
+    border-bottom:3px solid transparent;white-space:nowrap}
+  .tab[aria-selected="true"]{color:var(--vino);border-color:var(--vino)}
+
+  main{padding:28px 18px 60px}
+  section[hidden]{display:none}
+  .titulo-sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+  .titulo-sec h2{font-size:1.75rem}
+  .titulo-sec p{margin:0;color:var(--suave)}
+
+  /* --- tarjetas --- */
+  .tarjeta{background:#fffaf1;border:1px solid var(--linea);border-radius:var(--radio);padding:20px;
+    box-shadow:0 1px 0 #fff inset,0 10px 24px -18px #5a3a1a}
+  .contador{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+  .contador .num{font-family:Fraunces,serif;font-weight:800;font-size:3.4rem;color:var(--vino);line-height:1}
+  .contador h3{font-size:1.25rem}
+  .contador p{margin:2px 0 0;color:var(--suave)}
+  .acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .cta{background:var(--vino);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:600;cursor:pointer;
+    box-shadow:0 3px 0 var(--vino2)}
+  .cta:hover{filter:brightness(1.08)}
+  .cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--vino2)}
+  .cta.sec{background:transparent;color:var(--vino);border:1.5px solid var(--vino);box-shadow:none}
+  .cta.oro{background:var(--oro);box-shadow:0 3px 0 #9a6f1d;color:#2b1b14}
+  .cta.peligro{background:#fff;color:var(--vino);border:1.5px dashed var(--vino);box-shadow:none}
+  .cta:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .cta.ancho{width:100%}
+
+  .gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin-top:16px}
+  .persona{background:#fffaf1;border:1px solid var(--linea);border-radius:12px;padding:14px 10px 12px;text-align:center;position:relative}
+  .persona .foto{width:74px;height:74px;margin:0 auto 8px;border-radius:50%;overflow:hidden;
+    background:var(--pino);display:grid;place-items:center;border:3px solid var(--oro2)}
+  .persona .foto img{width:100%;height:100%;object-fit:cover}
+  .iniciales{color:var(--papel);font-family:Fraunces,serif;font-weight:600;font-size:1.4rem}
+  .persona .nom{font-weight:600;line-height:1.2;word-break:break-word}
+  .persona .mini{font-size:.78rem;color:var(--suave)}
+  .persona.hueco{border-style:dashed;background:transparent;cursor:pointer}
+  .persona.hueco .foto{background:transparent;border:2px dashed var(--linea)}
+  .persona.hueco .iniciales{color:var(--suave)}
+
+  .reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+  .regla{border-left:3px solid var(--oro);padding:4px 0 4px 14px}
+  .regla b{display:block;font-family:Fraunces,serif;font-size:1.05rem}
+  .regla span{color:var(--suave);font-size:.93rem}
+
+  /* --- listas de deseos --- */
+  .listas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+  .lista{background:#fffaf1;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
+  .lista .cab{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--pino);color:var(--papel)}
+  .lista .cab img,.lista .cab .ph{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--oro2);flex:none}
+  .lista .cab .ph{display:grid;place-items:center;background:var(--vino);font-family:Fraunces,serif;font-weight:600}
+  .lista .cab h3{font-size:1.2rem}
+  .lista .cab .sub{font-size:.82rem;color:#d8e6dc}
+  .lista ol{margin:0;padding:14px 18px 6px 38px}
+  .lista li{margin-bottom:6px}
+  .lista li::marker{color:var(--vino);font-family:Fraunces,serif;font-weight:600}
+  .lista .pie{padding:10px 16px 14px;font-size:.9rem;color:var(--suave);border-top:1px dashed var(--linea)}
+  .vacio{padding:30px;text-align:center;color:var(--suave);border:1.5px dashed var(--linea);border-radius:var(--radio)}
+
+  /* --- sorteo --- */
+  .pasos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .paso{position:relative}
+  .paso .etq{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+  .paso .estado{float:right;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--papel2);color:var(--suave)}
+  .paso.ok .estado{background:#dcebdd;color:var(--ok)}
+  .paso .grande{font-family:Fraunces,serif;font-weight:800;font-size:2.6rem;color:var(--vino);margin:6px 0 2px}
+  .paso.ok .grande{color:var(--ok)}
+  .paso p{margin:0;color:var(--suave)}
+  .bloque-ver{margin-top:18px;text-align:center;padding:30px 20px;background:var(--noche);color:var(--papel);border:0}
+  .bloque-ver h3{font-size:1.6rem;margin-bottom:6px}
+  .bloque-ver p{color:#d9cdb8;margin:0 auto 18px;max-width:440px}
+
+  /* --- modal --- */
+  .fondo{position:fixed;inset:0;background:#120c0acc;z-index:20;display:flex;align-items:flex-start;justify-content:center;
+    padding:24px 12px;overflow-y:auto}
+  .fondo[hidden]{display:none}
+  .modal{background:var(--papel);border-radius:18px;width:100%;max-width:520px;padding:22px 20px 24px;position:relative;
+    box-shadow:0 30px 60px -20px #000}
+  .modal h2{font-size:1.6rem;margin:0 36px 16px 0}
+  .cerrar{position:absolute;top:14px;right:14px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--suave);line-height:1}
+  .campo{margin-bottom:14px}
+  .campo label{display:block;font-weight:600;margin-bottom:5px}
+  .ayuda{font-weight:400;color:var(--suave);font-size:.85rem}
+  .campo input,.campo select{width:100%;padding:11px 12px;border:1.5px solid var(--linea);border-radius:10px;background:#fffdf8}
+  .campo input:focus,.campo select:focus{outline:none;border-color:var(--vino)}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .foto-campo{display:flex;gap:14px;align-items:center}
+  .foto-campo img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:none;border:2px solid var(--oro)}
+  .aviso{background:#fff4d6;border:1px solid #e9cf86;border-radius:10px;padding:10px 12px;font-size:.9rem}
+  .error{background:#fde3e3;border:1px solid #e7a3a3;color:#7a1414;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.92rem}
+  .error:empty{display:none}
+
+  /* ruleta */
+  .ruleta{height:150px;overflow:hidden;border-radius:14px;background:var(--noche);position:relative;margin:4px 0 18px;
+    border:3px solid var(--oro)}
+  .ruleta::before,.ruleta::after{content:"";position:absolute;left:0;right:0;height:50px;z-index:2;pointer-events:none}
+  .ruleta::before{top:0;background:linear-gradient(var(--noche),transparent)}
+  .ruleta::after{bottom:0;background:linear-gradient(transparent,var(--noche))}
+  .ruleta .marca{position:absolute;left:10px;right:10px;top:50%;height:56px;margin-top:-28px;border:2px solid var(--oro2);border-radius:10px;z-index:1}
+  .tira{position:absolute;left:0;right:0;top:0}
+  .tira div{height:56px;display:grid;place-items:center;font-family:Fraunces,serif;font-size:2.2rem;color:var(--oro2)}
+  .revelado{text-align:center;animation:aparecer .6s ease-out}
+  .revelado .foto-r{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--oro);margin:0 auto 10px;display:block}
+  .revelado .ph-r{width:110px;height:110px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--vino);color:#fff;font-family:Fraunces,serif;font-size:2.2rem;border:4px solid var(--oro)}
+  .revelado .nombre-r{font-family:Fraunces,serif;font-weight:800;font-size:2.4rem;color:var(--vino);line-height:1.05}
+  .revelado .detalle{text-align:left;margin-top:16px;background:#fffaf1;border:1px solid var(--linea);border-radius:12px;padding:14px 16px}
+  .revelado .detalle ol{margin:6px 0 0;padding-left:22px}
+  @keyframes aparecer{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+  .tabla-adm{width:100%;border-collapse:collapse;font-size:.95rem}
+  .tabla-adm td{padding:8px 4px;border-bottom:1px solid var(--linea)}
+  .tabla-adm td:last-child{text-align:right}
+  .btn-mini{background:none;border:1px solid var(--linea);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.85rem;color:var(--vino)}
+  .btn-mini.armado{background:var(--vino);color:#fff;border-color:var(--vino)}
+
+  .banner-demo{background:#2b1b14;color:#f5ecdc;text-align:center;font-size:.88rem;padding:8px 14px}
+  footer{text-align:center;color:var(--suave);font-size:.85rem;padding:20px;border-top:1px solid var(--linea)}
+  footer button{background:none;border:0;color:var(--vino);text-decoration:underline;cursor:pointer;font-size:.85rem}
+
+  @media (max-width:520px){ .fila{grid-template-columns:1fr} .contador .num{font-size:2.8rem} }
+  @media (prefers-reduced-motion:reduce){ .vela::before{animation:none} .revelado{animation:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div id="banner"></div>
+
+<header class="cielo">
+  <div class="envoltura">
+    <span class="sello" id="selloDia">✦ Novena de Navidad</span>
+    <h1>Amigo secreto <em>de novena</em></h1>
+    <p class="sub-hero">Inscríbete con tu nombre, deja tu lista de deseos y espera el sorteo. Nadie sabe a quién le tocó quién hasta que llegue la noche.</p>
+    <div class="datos-evento">
+      <div class="dato"><small>Cuándo</small><b id="datoFecha">Sábado 19 de diciembre</b></div>
+      <div class="dato"><small>Dónde</small><b id="datoLugar">Casa de Michael</b></div>
+      <div class="dato" id="datoPresupuestoCaja"><small>Presupuesto</small><b id="datoPresupuesto">Por acordar</b></div>
+    </div>
+  </div>
+  <div class="velitas" id="velitas" aria-hidden="true"></div>
+</header>
+
+<nav class="pestanas" aria-label="Secciones">
+  <div class="envoltura" role="tablist">
+    <button class="tab" role="tab" data-tab="inicio" aria-selected="true">Inicio</button>
+    <button class="tab" role="tab" data-tab="deseos" aria-selected="false">Listas de deseos</button>
+    <button class="tab" role="tab" data-tab="sorteo" aria-selected="false">Sorteo</button>
+  </div>
+</nav>
+
+<main class="envoltura">
+  <!-- INICIO -->
+  <section id="panel-inicio">
+    <div class="tarjeta">
+      <div class="contador">
+        <div class="num" id="numInscritos">0</div>
+        <div>
+          <h3 id="txtInscritos">Todavía no hay nadie inscrito</h3>
+          <p id="txtEstadoInsc">Las inscripciones están abiertas.</p>
+        </div>
+      </div>
+      <p id="faltaParaEvento" style="margin:14px 0 0;color:var(--suave)"></p>
+      <div class="acciones">
+        <button class="cta" data-action="abrir-registro" id="btnInscribirme">Inscribirme</button>
+        <button class="cta sec" data-action="editar-mios">Editar lo mío</button>
+      </div>
+    </div>
+
+    <div class="titulo-sec" style="margin-top:30px">
+      <h2>Quiénes van</h2>
+      <p>Se van sumando a medida que se inscriben.</p>
+    </div>
+    <div class="gente" id="gente"></div>
+
+    <div class="reglas">
+      <div class="regla"><b>1. Inscríbete con tu nombre</b><span>Escribe tu nombre como te conocen en el grupo, sube una foto si quieres y crea tu clave.</span></div>
+      <div class="regla"><b>2. Llena tu lista de deseos</b><span>Cinco ideas de regalo, tus tallas y algo que no quieras recibir. La puedes cambiar hasta el día del intercambio.</span></div>
+      <div class="regla"><b>3. Espera el sorteo</b><span>Cuando el organizador cierre las inscripciones, cada quien abre su amigo secreto con su clave.</span></div>
+    </div>
+  </section>
+
+  <!-- LISTAS DE DESEOS -->
+  <section id="panel-deseos" hidden>
+    <div class="titulo-sec">
+      <h2>Listas de deseos</h2>
+      <p>Todos ven todas: así nadie compra a ciegas.</p>
+    </div>
+    <div class="listas" id="deseos"></div>
+  </section>
+
+  <!-- SORTEO -->
+  <section id="panel-sorteo" hidden>
+    <div class="titulo-sec">
+      <h2>El sorteo</h2>
+      <p>Cada resultado va cifrado con la clave de su dueño.</p>
+    </div>
+    <div class="pasos">
+      <div class="tarjeta paso" id="paso1">
+        <span class="estado" id="paso1Estado">Abiertas</span>
+        <div class="etq">Paso 1 · Inscripciones</div>
+        <div class="grande" id="paso1Num">0</div>
+        <p id="paso1Txt">personas inscritas.</p>
+      </div>
+      <div class="tarjeta paso" id="paso2">
+        <span class="estado" id="paso2Estado">Pendiente</span>
+        <div class="etq">Paso 2 · Sorteo</div>
+        <div class="grande" id="paso2Num">—</div>
+        <p id="paso2Txt">El organizador cierra las inscripciones y lanza el sorteo.</p>
+      </div>
+    </div>
+
+    <div class="tarjeta bloque-ver">
+      <h3>¿A quién te tocó?</h3>
+      <p id="avisoRuleta">La ruleta se activa cuando el sorteo esté hecho.</p>
+      <button class="cta oro" data-action="ver-mio" id="btnVerMio" disabled>Ver mi amigo secreto</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="estadoConexion">Conectando…</span> · <button data-action="abrir-admin">Panel del organizador</button>
+</footer>
+
+<div class="fondo" id="fondo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <button class="cerrar" aria-label="Cerrar" id="btnCerrar">×</button>
+    <h2 id="modalTitulo"></h2>
+    <div id="modalCuerpo"></div>
+  </div>
+</div>
+
+<script type="module">
+/* ==========================================================================
+   1. CONFIGURACIÓN — esto es lo único que necesitas tocar
+   ========================================================================== */
+const CONFIG = {
+  // Sala propia dentro de la misma base de Firebase. No choca con los juegos anteriores.
+  sala: "novena-2026",
+
+  // Fecha y hora del intercambio (formato ISO, -05:00 es Colombia).
+  fechaIntercambio: "2026-12-19T19:00:00-05:00",
+  mostrarHora: true,
+
+  lugar: "Casa de Michael",
+  evento: "Novena de Navidad",
+
+  // Ej: "$50.000". Si lo dejas vacío, la página dice "Por acordar".
+  presupuesto: "$40.000 a $60.000",
+
+  // Mínimo de personas para poder sortear.
+  minimo: 3,
+
+  // Parejas que NO se deben tocar entre sí, escritas como se inscribieron:
+  // exclusiones: [["Michael","Esmeralda"]],
+  exclusiones: [],
+
+  firebase: {
+    apiKey: "AIzaSyCVidXXITMPP3kgckZfcvS46IHueudZTQM",
+    authDomain: "amigosecreto-83f4b.firebaseapp.com",
+    databaseURL: "https://amigosecreto-83f4b-default-rtdb.firebaseio.com",
+    projectId: "amigosecreto-83f4b",
+    storageBucket: "amigosecreto-83f4b.firebasestorage.app",
+    messagingSenderId: "195568373668",
+    appId: "1:195568373668:web:d57a5719b6fe6cd1ee7b31"
+  }
+};
+
+/* ==========================================================================
+   2. UTILIDADES
+   ========================================================================== */
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+const slug = n => String(n).normalize("NFD").replace(/[̀-ͯ]/g, "")
+                   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+const esc = t => String(t ?? "").replace(/[&<>"']/g, m =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+
+const limpiarNombre = n => String(n).replace(/\s+/g, " ").trim().slice(0, 30);
+
+const iniciales = n => {
+  const p = limpiarNombre(n).split(" ").filter(Boolean);
+  return ((p[0]?.[0] || "") + (p[1]?.[0] || p[0]?.[1] || "")).toUpperCase();
+};
+
+const TALLAS  = ["XS","S","M","L","XL","XXL","Ni idea, sorpréndeme"];
+const CALZADO = ["No aplica","34","35","36","37","38","39","40","41","42","43","44","45"];
+
+/* ==========================================================================
+   3. CIFRADO
+   Cada persona genera un par de llaves al inscribirse. Su llave privada queda
+   guardada cifrada con SU clave personal. El sorteo cifra el resultado con la
+   llave pública de cada quien, así que ni abriendo la base de datos se ve nada.
+   ========================================================================== */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { const a = new Uint8Array(buf); let s = ""; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); };
+const deb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function derivar(clave, sal) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(clave), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: sal, iterations: 150000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function cifrarBytes(clave, bytes) {
+  const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const k = await derivar(clave, sal);
+  return { sal: b64(sal), iv: b64(iv), datos: b64(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, bytes)) };
+}
+async function descifrarBytes(clave, o) {
+  const k = await derivar(clave, deb64(o.sal));
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(o.iv) }, k, deb64(o.datos)));
+}
+const cifrarTexto    = (clave, t) => cifrarBytes(clave, enc.encode(t));
+const descifrarTexto = async (clave, o) => dec.decode(await descifrarBytes(clave, o));
+
+async function generarParLlaves() {
+  const p = await crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+  return {
+    publica: b64(await crypto.subtle.exportKey("spki", p.publicKey)),
+    privada: new Uint8Array(await crypto.subtle.exportKey("pkcs8", p.privateKey))
+  };
+}
+async function cifrarConPublica(publicaB64, texto) {
+  const k = await crypto.subtle.importKey("spki", deb64(publicaB64), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+  return b64(await crypto.subtle.encrypt({ name: "RSA-OAEP" }, k, enc.encode(texto)));
+}
+async function descifrarConPrivada(pkcs8, cifrado) {
+  const k = await crypto.subtle.importKey("pkcs8", pkcs8, { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+  return dec.decode(await crypto.subtle.decrypt({ name: "RSA-OAEP" }, k, deb64(cifrado)));
+}
+
+/* ==========================================================================
+   4. SORTEO — un solo círculo (nadie se saca a sí mismo, nadie queda en pareja
+   cerrada), respetando exclusiones.
+   ========================================================================== */
+function azar(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
+function barajar(lista) {
+  const a = [...lista];
+  for (let i = a.length - 1; i > 0; i--) { const j = azar(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function armarSorteo(ids, exclusiones = []) {
+  const prohibido = new Set();
+  exclusiones.forEach(([x, y]) => { const a = slug(x), b = slug(y); prohibido.add(a + ">" + b); prohibido.add(b + ">" + a); });
+  for (let intento = 0; intento < 20000; intento++) {
+    const o = barajar(ids), mapa = {};
+    let valido = true;
+    for (let i = 0; i < o.length; i++) {
+      const de = o[i], para = o[(i + 1) % o.length];
+      if (prohibido.has(de + ">" + para)) { valido = false; break; }
+      mapa[de] = para;
+    }
+    if (valido) return mapa;
+  }
+  throw new Error("Con esas exclusiones no hay forma de armar el sorteo. Quita alguna.");
+}
+
+/* ==========================================================================
+   5. ALMACENAMIENTO — Firebase si está configurado, si no modo demo local
+   ========================================================================== */
+const almacen = (() => {
+  const usaFirebase = !!(CONFIG.firebase && CONFIG.firebase.apiKey && CONFIG.firebase.databaseURL);
+  let db = null, fb = null;
+  const escuchas = [];
+  let memoria = { participantes: {}, sorteo: null, admin: null };
+
+  const LS = "amigo-secreto:" + CONFIG.sala;
+  const leerLocal = () => { try { return JSON.parse(localStorage.getItem(LS)) || null; } catch { return null; } };
+  const guardarLocal = d => { try { localStorage.setItem(LS, JSON.stringify(d)); } catch {} };
+
+  function fijar(obj, ruta, valor) {
+    const partes = ruta.split("/");
+    let n = obj;
+    for (let i = 0; i < partes.length - 1; i++) {
+      if (typeof n[partes[i]] !== "object" || n[partes[i]] === null) n[partes[i]] = {};
+      n = n[partes[i]];
+    }
+    if (valor === null) delete n[partes.at(-1)];
+    else n[partes.at(-1)] = valor;
+  }
+
+  return {
+    usaFirebase,
+    async iniciar() {
+      if (!usaFirebase) {
+        memoria = leerLocal() || memoria;
+        setTimeout(() => escuchas.forEach(f => f(memoria)), 0);
+        return;
+      }
+      const appMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+      fb = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js");
+      db = fb.getDatabase(appMod.initializeApp(CONFIG.firebase));
+      fb.onValue(fb.ref(db, "salas/" + CONFIG.sala), snap => {
+        const d = snap.val() || { participantes: {}, sorteo: null, admin: null };
+        escuchas.forEach(f => f(d));
+      }, err => {
+        $("#estadoConexion").textContent = "Error de conexión";
+        $("#banner").innerHTML = `<div class="banner-demo">No se pudo leer la base de datos: ${esc(err.message)}</div>`;
+      });
+    },
+    alCambiar(f) { escuchas.push(f); },
+    async guardar(ruta, valor) {
+      if (!usaFirebase) {
+        fijar(memoria, ruta, valor);
+        guardarLocal(memoria);
+        escuchas.forEach(f => f(memoria));
+        return;
+      }
+      await fb.set(fb.ref(db, `salas/${CONFIG.sala}/${ruta}`), valor);
+    }
+  };
+})();
+
+/* ==========================================================================
+   6. ESTADO
+   ========================================================================== */
+const estado = { datos: { participantes: {}, sorteo: null, admin: null } };
+
+const inscritos = () => Object.entries(estado.datos.participantes || {})
+  .map(([id, d]) => ({ id, nombre: d.nombre, creado: d.creado || 0 }))
+  .sort((a, b) => a.creado - b.creado);
+const sorteoHecho = () => !!estado.datos.sorteo?.asignaciones;
+const enSorteo = () => Object.keys(estado.datos.sorteo?.asignaciones || {})
+  .map(id => ({ id, nombre: estado.datos.participantes?.[id]?.nombre || id }))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+
+/* ==========================================================================
+   7. PINTAR LA PÁGINA
+   ========================================================================== */
+function pintarTodo() { pintarHero(); pintarGente(); pintarDeseos(); pintarSorteo(); }
+
+function pintarFijos() {
+  const f = new Date(CONFIG.fechaIntercambio);
+  const fecha = f.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Bogota" });
+  const hora = f.toLocaleTimeString("es-CO", { hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" });
+  $("#datoFecha").textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1) + (CONFIG.mostrarHora ? " · " + hora : "");
+  $("#datoLugar").textContent = CONFIG.lugar;
+  $("#datoPresupuesto").textContent = CONFIG.presupuesto || "Por acordar";
+
+  // Día de la novena (empieza el 16 de diciembre)
+  const dia = Number(f.toLocaleDateString("en-CA", { day: "numeric", timeZone: "America/Bogota" }));
+  const mes = Number(f.toLocaleDateString("en-CA", { month: "numeric", timeZone: "America/Bogota" }));
+  const ord = ["primer","segundo","tercer","cuarto","quinto","sexto","séptimo","octavo","noveno"];
+  const n = dia - 16;
+  $("#selloDia").textContent = mes === 12 && n >= 0 && n < 9
+    ? `✦ ${CONFIG.evento} · ${ord[n]} día` : `✦ ${CONFIG.evento}`;
+
+  // Velitas
+  const cant = Math.min(42, Math.max(16, Math.floor(window.innerWidth / 26)));
+  $("#velitas").innerHTML = Array.from({ length: cant }, (_, i) =>
+    `<span class="vela" style="height:${22 + ((i * 37) % 30)}px"></span>`).join("");
+}
+
+function pintarHero() {
+  const n = inscritos().length, hecho = sorteoHecho();
+  $("#numInscritos").textContent = n;
+  $("#txtInscritos").textContent = n === 0 ? "Todavía no hay nadie inscrito"
+    : n === 1 ? "persona inscrita" : "personas inscritas";
+  $("#txtEstadoInsc").textContent = hecho
+    ? "El sorteo ya se hizo. Ve a la pestaña Sorteo para ver a quién te tocó."
+    : "Las inscripciones siguen abiertas hasta que el organizador haga el sorteo.";
+  $("#btnInscribirme").disabled = hecho;
+
+  const f = new Date(CONFIG.fechaIntercambio);
+  const dias = Math.ceil((f - Date.now()) / 86400000);
+  $("#faltaParaEvento").textContent = dias > 1 ? `Faltan ${dias} días para el intercambio.`
+    : dias === 1 ? "¡El intercambio es mañana!" : dias === 0 ? "¡El intercambio es hoy!" : "";
+}
+
+function fotoHTML(d, nombre) {
+  return d?.foto ? `<img src="${esc(d.foto)}" alt="Foto de ${esc(nombre)}">`
+                 : `<span class="iniciales">${esc(iniciales(nombre))}</span>`;
+}
+
+function pintarGente() {
+  const lista = inscritos();
+  const tarjetas = lista.map(p => {
+    const d = estado.datos.participantes[p.id];
+    return `<div class="persona">
+        <div class="foto">${fotoHTML(d, p.nombre)}</div>
+        <div class="nom">${esc(p.nombre)}</div>
+        <div class="mini">Talla ${esc(d.talla || "?")}</div>
+      </div>`;
+  });
+  if (!sorteoHecho()) tarjetas.push(`<div class="persona hueco" data-action="abrir-registro" role="button" tabindex="0">
+      <div class="foto"><span class="iniciales">+</span></div>
+      <div class="nom">¿Y tú?</div>
+      <div class="mini">Inscríbete</div>
+    </div>`);
+  $("#gente").innerHTML = tarjetas.join("");
+}
+
+function pintarDeseos() {
+  const lista = inscritos(), cont = $("#deseos");
+  if (!lista.length) {
+    cont.innerHTML = `<div class="vacio">Todavía nadie se ha inscrito. Sé el primero desde la pestaña de inicio.</div>`;
+    return;
+  }
+  cont.innerHTML = lista.map(p => {
+    const d = estado.datos.participantes[p.id];
+    const ideas = (d.ideas || []).filter(Boolean);
+    return `<article class="lista">
+      <div class="cab">
+        ${d.foto ? `<img src="${esc(d.foto)}" alt="Foto de ${esc(p.nombre)}">`
+                 : `<div class="ph">${esc(iniciales(p.nombre))}</div>`}
+        <div><h3>${esc(p.nombre)}</h3>
+          <div class="sub">Talla ${esc(d.talla || "?")}${d.calzado && d.calzado !== "No aplica" ? " · calzado " + esc(d.calzado) : ""}</div></div>
+      </div>
+      <ol>${ideas.length ? ideas.map(i => `<li>${esc(i)}</li>`).join("")
+                         : `<li>Sin ideas todavía. Que las escriba.</li>`}</ol>
+      ${d.evitar ? `<div class="pie"><b>Nada de:</b> ${esc(d.evitar)}</div>` : ""}
+    </article>`;
+  }).join("");
+}
+
+function pintarSorteo() {
+  const n = inscritos().length, hecho = sorteoHecho();
+
+  $("#paso1").classList.toggle("ok", hecho);
+  $("#paso1Estado").textContent = hecho ? "Cerradas" : "Abiertas";
+  $("#paso1Num").textContent = hecho ? enSorteo().length : n;
+  $("#paso1Txt").textContent = hecho
+    ? "personas entraron al sorteo."
+    : (n === 1 ? "persona inscrita" : "personas inscritas") + ` hasta ahora. Se necesitan mínimo ${CONFIG.minimo}.`;
+
+  $("#paso2").classList.toggle("ok", hecho);
+  $("#paso2Estado").textContent = hecho ? "Listo" : "Pendiente";
+  $("#paso2Num").textContent = hecho ? "¡Ya!" : "—";
+  $("#paso2Txt").textContent = hecho
+    ? `Sorteo realizado el ${new Date(estado.datos.sorteo.fecha).toLocaleString("es-CO")}. Cada quien ya puede abrir el suyo.`
+    : "Cuando estén todos, el organizador cierra las inscripciones y lanza el sorteo.";
+
+  $("#btnVerMio").disabled = !hecho;
+  $("#avisoRuleta").textContent = hecho
+    ? "Gira la ruleta con tu clave. Los signos de interrogación no cambian: solo tú ves el nombre al final."
+    : "La ruleta se activa cuando el sorteo esté hecho.";
+}
+
+/* ==========================================================================
+   8. MODAL Y FOTOS
+   ========================================================================== */
+function abrirModal(titulo, html) {
+  $("#modalTitulo").textContent = titulo;
+  const c = $("#modalCuerpo");
+  c.innerHTML = `<div class="error" role="alert"></div>` + html;
+  $("#fondo").hidden = false;
+  document.body.style.overflow = "hidden";
+  setTimeout(() => $("input,select,button.cta", c)?.focus(), 30);
+  return c;
+}
+function cerrarModal() {
+  $("#fondo").hidden = true;
+  $("#modalCuerpo").innerHTML = "";
+  document.body.style.overflow = "";
+}
+function mostrarError(c, msg) { const e = $(".error", c); e.textContent = msg; e.scrollIntoView({ block: "nearest" }); }
+
+$("#btnCerrar").addEventListener("click", cerrarModal);
+$("#fondo").addEventListener("click", e => { if (e.target.id === "fondo") cerrarModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#fondo").hidden) cerrarModal(); });
+
+function procesarFoto(archivo) {
+  return new Promise((ok, mal) => {
+    if (!archivo.type.startsWith("image/")) return mal(new Error("Ese archivo no es una imagen."));
+    const img = new Image(), url = URL.createObjectURL(archivo);
+    img.onload = () => {
+      const lado = 320, c = document.createElement("canvas");
+      const m = Math.min(img.width, img.height);
+      c.width = c.height = lado;
+      c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, lado, lado);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error("No se pudo leer la foto.")); };
+    img.src = url;
+  });
+}
+
+/* ==========================================================================
+   9. INSCRIPCIÓN Y EDICIÓN
+   ========================================================================== */
+function formularioHTML(d, opciones) {
+  const ideas = d?.ideas || [];
+  return `
+    ${opciones.cabeza}
+    <div class="campo">
+      <label for="f-foto">Tu foto <span class="ayuda">Opcional, pero ayuda a que te reconozcan.</span></label>
+      <div class="foto-campo">
+        <input type="file" id="f-foto" accept="image/*">
+        <img id="f-prev" alt="" ${d?.foto ? `src="${esc(d.foto)}" style="display:block"` : ""}>
+      </div>
+    </div>
+    <div class="fila">
+      <div class="campo"><label for="f-talla">Talla de ropa</label>
+        <select id="f-talla">${TALLAS.map(t => `<option ${d?.talla === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+      <div class="campo"><label for="f-calzado">Talla de calzado</label>
+        <select id="f-calzado">${CALZADO.map(t => `<option ${d?.calzado === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    </div>
+    <div class="campo">
+      <label>Cinco ideas de regalo <span class="ayuda">Mínimo 3. Entre más específico, mejor te queda el regalo.</span></label>
+      ${[0,1,2,3,4].map(i => `<input id="f-idea-${i}" maxlength="120" placeholder="Idea ${i + 1}" value="${esc(ideas[i] || "")}" style="margin-bottom:9px">`).join("")}
+    </div>
+    <div class="campo">
+      <label for="f-evitar">Algo que prefieres que no te regalen <span class="ayuda">Opcional.</span></label>
+      <input id="f-evitar" maxlength="120" placeholder="Ej: nada de velones ni chocolates" value="${esc(d?.evitar || "")}">
+    </div>
+    ${opciones.pie}
+    <button class="cta ancho" id="f-guardar">${opciones.boton}</button>`;
+}
+
+function leerFormulario(c) {
+  return {
+    ideas:   [0,1,2,3,4].map(i => $(`#f-idea-${i}`, c).value.trim()),
+    talla:   $("#f-talla", c).value,
+    calzado: $("#f-calzado", c).value,
+    evitar:  $("#f-evitar", c).value.trim()
+  };
+}
+
+function engancharFoto(c, alCargar) {
+  $("#f-foto", c).addEventListener("change", async e => {
+    const a = e.target.files[0]; if (!a) return;
+    try { const foto = await procesarFoto(a); alCargar(foto); const p = $("#f-prev", c); p.src = foto; p.style.display = "block"; }
+    catch (err) { mostrarError(c, err.message); }
+  });
+}
+
+function abrirRegistro() {
+  if (sorteoHecho()) return abrirModal("Inscripciones cerradas",
+    `<p>El sorteo ya se hizo, así que no se pueden agregar personas nuevas. Si hay un caso especial, habla con el organizador.</p>`);
+
+  const c = abrirModal("Inscribirme", formularioHTML(null, {
+    cabeza: `<div class="campo"><label for="f-nombre">Tu nombre <span class="ayuda">Como te conocen en el grupo.</span></label>
+        <input id="f-nombre" maxlength="30" autocomplete="given-name" placeholder="Ej: Laura"></div>`,
+    pie: `<div class="fila">
+        <div class="campo"><label for="f-clave">Crea tu clave <span class="ayuda">Mínimo 4 caracteres.</span></label>
+          <input type="password" id="f-clave" autocomplete="new-password"></div>
+        <div class="campo"><label for="f-clave2">Repítela</label>
+          <input type="password" id="f-clave2" autocomplete="new-password"></div>
+      </div>
+      <div class="aviso" style="margin-bottom:18px">Guarda bien esa clave: es la única forma de abrir tu amigo secreto y de editar tu lista después.</div>`,
+    boton: "Guardar mi inscripción"
+  }));
+
+  let foto = null;
+  engancharFoto(c, f => foto = f);
+
+  $("#f-guardar", c).addEventListener("click", async () => {
+    const nombre = limpiarNombre($("#f-nombre", c).value);
+    const id = slug(nombre);
+    const clave = $("#f-clave", c).value, clave2 = $("#f-clave2", c).value;
+    const form = leerFormulario(c);
+
+    if (nombre.length < 2 || !id) return mostrarError(c, "Escribe tu nombre.");
+    if (estado.datos.participantes?.[id]) return mostrarError(c,
+      `Ya hay alguien inscrito como "${estado.datos.participantes[id].nombre}". Si eres tú, usa "Editar lo mío". Si eres otra persona, agrega tu apellido o un apodo.`);
+    if (form.ideas.filter(Boolean).length < 3) return mostrarError(c, "Escribe al menos 3 ideas de regalo.");
+    if (clave.length < 4) return mostrarError(c, "La clave necesita al menos 4 caracteres.");
+    if (clave !== clave2) return mostrarError(c, "Las dos claves no coinciden.");
+    if (sorteoHecho()) return mostrarError(c, "El sorteo se acaba de hacer, ya no se pueden agregar personas.");
+    if (!window.isSecureContext) return mostrarError(c, "Abre la página por https para poder cifrar tu clave.");
+
+    const btn = $("#f-guardar", c); btn.disabled = true; btn.textContent = "Guardando…";
+    try {
+      const par = await generarParLlaves();
+      await almacen.guardar("participantes/" + id, {
+        nombre, foto, ...form,
+        publica: par.publica,
+        privada: await cifrarBytes(clave, par.privada),
+        creado: Date.now()
+      });
+      abrirModal("¡Listo, " + nombre + "!", `<p>Ya quedaste inscrito. Puedes cambiar tu lista cuando quieras con <b>Editar lo mío</b>.</p>
+        <p>Cuando el organizador haga el sorteo, entra a la pestaña <b>Sorteo</b> y abre el tuyo con tu clave.</p>
+        <button class="cta ancho" id="okFin">Entendido</button>`);
+      $("#okFin").addEventListener("click", cerrarModal);
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Guardar mi inscripción";
+      mostrarError(c, "No se pudo guardar: " + err.message);
+    }
+  });
+}
+
+function selectorPersonas(id, lista) {
+  return `<select id="${id}">${lista.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join("")}</select>`;
+}
+
+function abrirEdicion() {
+  const lista = [...inscritos()].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  if (!lista.length) return abrirRegistro();
+
+  const c = abrirModal("Editar lo mío", `
+    <div class="campo"><label for="e-quien">¿Quién eres?</label>${selectorPersonas("e-quien", lista)}</div>
+    <div class="campo"><label for="e-clave">Tu clave</label><input type="password" id="e-clave" autocomplete="current-password"></div>
+    <button class="cta ancho" id="e-entrar">Entrar</button>`);
+
+  const entrar = async () => {
+    const id = $("#e-quien", c).value, clave = $("#e-clave", c).value;
+    const d = estado.datos.participantes[id];
+    const btn = $("#e-entrar", c); btn.disabled = true; btn.textContent = "Revisando…";
+    try { await descifrarBytes(clave, d.privada); }
+    catch { btn.disabled = false; btn.textContent = "Entrar"; return mostrarError(c, "Esa clave no es la de esa persona."); }
+    formularioEdicion(id);
+  };
+  $("#e-entrar", c).addEventListener("click", entrar);
+  $("#e-clave", c).addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+}
+
+function formularioEdicion(id) {
+  const d = estado.datos.participantes[id];
+  const c = abrirModal("Editar lo de " + d.nombre, formularioHTML(d, {
+    cabeza: "", pie: "", boton: "Guardar cambios"
+  }));
+  let foto = d.foto || null;
+  engancharFoto(c, f => foto = f);
+  $("#f-guardar", c).addEventListener("click", async () => {
+    const form = leerFormulario(c);
+    if (form.ideas.filter(Boolean).length < 3) return mostrarError(c, "Deja al menos 3 ideas de regalo.");
+    const actual = estado.datos.participantes[id];
+    if (!actual) return mostrarError(c, "Tu inscripción ya no existe. Habla con el organizador.");
+    await almacen.guardar("participantes/" + id, { ...actual, foto, ...form });
+    cerrarModal();
+  });
+}
+
+/* ==========================================================================
+   10. VER MI AMIGO SECRETO (ruleta)
+   ========================================================================== */
+let temporizadorRuleta = null;
+
+function abrirVerMio() {
+  if (!sorteoHecho()) return;
+  const lista = enSorteo();
+  const c = abrirModal("Ver mi amigo secreto", `
+    <div class="campo"><label for="v-quien">¿Quién eres?</label>${selectorPersonas("v-quien", lista)}</div>
+    <div class="campo"><label for="v-clave">Tu clave</label><input type="password" id="v-clave" autocomplete="current-password"></div>
+    <div class="aviso" style="margin-bottom:16px">Ábrelo en tu propio celular, sin nadie mirando por encima del hombro.</div>
+    <button class="cta oro ancho" id="v-girar">Girar la ruleta</button>`);
+
+  const girar = async () => {
+    const id = $("#v-quien", c).value, clave = $("#v-clave", c).value;
+    const yo = estado.datos.participantes[id];
+    const cifrado = estado.datos.sorteo.asignaciones[id];
+    if (!yo) return mostrarError(c, "Tu inscripción no aparece. Habla con el organizador.");
+    const btn = $("#v-girar", c); btn.disabled = true; btn.textContent = "Abriendo…";
+    let aQuien;
+    try {
+      const privada = await descifrarBytes(clave, yo.privada);
+      aQuien = await descifrarConPrivada(privada, cifrado);
+    } catch {
+      btn.disabled = false; btn.textContent = "Girar la ruleta";
+      return mostrarError(c, "Esa clave no es la de esa persona.");
+    }
+    ruleta(yo.nombre, aQuien);
+  };
+  $("#v-girar", c).addEventListener("click", girar);
+  $("#v-clave", c).addEventListener("keydown", e => { if (e.key === "Enter") girar(); });
+}
+
+function ruleta(miNombre, aQuienId) {
+  const c = abrirModal(miNombre + ", te tocó…", `
+    <div class="ruleta"><div class="marca"></div><div class="tira" id="tira">${"<div>?</div>".repeat(40)}</div></div>
+    <div id="resultado"></div>`);
+  const tira = $("#tira", c);
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // la casilla 38 queda centrada en la marca (alto de casilla 56, ventana 150)
+  const destino = -(38 * 56 - (150 - 56) / 2);
+  tira.style.transition = reducido ? "none" : "transform 2.6s cubic-bezier(.15,.7,.2,1)";
+  requestAnimationFrame(() => requestAnimationFrame(() => { tira.style.transform = `translateY(${destino}px)`; }));
+  clearTimeout(temporizadorRuleta);
+  temporizadorRuleta = setTimeout(() => mostrarResultado(c, aQuienId), reducido ? 100 : 2800);
+}
+
+function mostrarResultado(c, id) {
+  const p = estado.datos.participantes?.[id];
+  const nombre = p?.nombre || id;
+  const ideas = (p?.ideas || []).filter(Boolean);
+  $(".ruleta", c).style.display = "none";
+  $("#resultado", c).innerHTML = `<div class="revelado">
+      ${p?.foto ? `<img class="foto-r" src="${esc(p.foto)}" alt="">` : `<div class="ph-r">${esc(iniciales(nombre))}</div>`}
+      <div class="nombre-r">${esc(nombre)}</div>
+      <div class="detalle">
+        <div><b>Talla:</b> ${esc(p?.talla || "?")}${p?.calzado && p.calzado !== "No aplica" ? ` · <b>Calzado:</b> ${esc(p.calzado)}` : ""}</div>
+        <div style="margin-top:10px"><b>Su lista:</b>
+          <ol>${ideas.map(i => `<li>${esc(i)}</li>`).join("") || "<li>No escribió nada.</li>"}</ol>
+        </div>
+        ${p?.evitar ? `<div style="margin-top:8px"><b>Nada de:</b> ${esc(p.evitar)}</div>` : ""}
+        <div style="margin-top:10px;color:var(--suave);font-size:.9rem">Entrega: ${esc($("#datoFecha").textContent)} · ${esc(CONFIG.lugar)}${CONFIG.presupuesto ? " · Presupuesto " + esc(CONFIG.presupuesto) : ""}</div>
+      </div>
+      <button class="cta ancho" style="margin-top:16px" data-action="ocultar">Ya lo vi, ocultar</button>
+    </div>`;
+}
+
+/* ==========================================================================
+   11. PANEL DEL ORGANIZADOR
+   ========================================================================== */
+function abrirAdmin() {
+  if (!estado.datos.admin) {
+    const c = abrirModal("Reclamar el panel", `
+      <p>Nadie ha reclamado todavía el panel de este juego. Quien cree la clave aquí queda como organizador: puede quitar inscripciones repetidas, hacer el sorteo y ver la lista completa.</p>
+      <div class="fila">
+        <div class="campo"><label for="a-clave">Clave de organizador</label><input type="password" id="a-clave" autocomplete="new-password"></div>
+        <div class="campo"><label for="a-clave2">Repítela</label><input type="password" id="a-clave2" autocomplete="new-password"></div>
+      </div>
+      <button class="cta ancho" id="a-crear">Crear y entrar</button>`);
+    $("#a-crear", c).addEventListener("click", async () => {
+      const k = $("#a-clave", c).value, k2 = $("#a-clave2", c).value;
+      if (k.length < 6) return mostrarError(c, "Usa al menos 6 caracteres.");
+      if (k !== k2) return mostrarError(c, "Las dos claves no coinciden.");
+      if (!window.isSecureContext) return mostrarError(c, "Abre la página por https.");
+      try {
+        await almacen.guardar("admin", { prueba: await cifrarTexto(k, "organizador"), creado: Date.now() });
+        panelAdmin(k);
+      } catch (err) { mostrarError(c, "No se pudo: " + err.message); }
+    });
+    return;
+  }
+  const c = abrirModal("Panel del organizador", `
+    <div class="campo"><label for="a-clave">Clave de organizador</label><input type="password" id="a-clave" autocomplete="current-password"></div>
+    <button class="cta ancho" id="a-entrar">Entrar</button>`);
+  const entrar = async () => {
+    const k = $("#a-clave", c).value;
+    try {
+      if (await descifrarTexto(k, estado.datos.admin.prueba) !== "organizador") throw 0;
+      panelAdmin(k);
+    } catch { mostrarError(c, "Esa no es la clave del organizador."); }
+  };
+  $("#a-entrar", c).addEventListener("click", entrar);
+  $("#a-clave", c).addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+}
+
+// Botón de dos toques: el primero arma, el segundo ejecuta.
+function dosToques(btn, textoConfirmar, accion) {
+  const original = btn.textContent;
+  let armado = false, t = null;
+  btn.addEventListener("click", async () => {
+    if (!armado) {
+      armado = true; btn.textContent = textoConfirmar; btn.classList.add("armado");
+      t = setTimeout(() => { armado = false; btn.textContent = original; btn.classList.remove("armado"); }, 4000);
+      return;
+    }
+    clearTimeout(t); btn.disabled = true;
+    await accion();
+  });
+}
+
+function panelAdmin(clave) {
+  const hecho = sorteoHecho();
+  const lista = inscritos();
+
+  if (!hecho) {
+    const puede = lista.length >= CONFIG.minimo;
+    const c = abrirModal("Panel del organizador", `
+      <p><b>${lista.length}</b> ${lista.length === 1 ? "persona inscrita" : "personas inscritas"}. Si alguien se inscribió dos veces o con un nombre que no es, quítalo antes de sortear.</p>
+      <table class="tabla-adm">${lista.map(p => {
+        const d = estado.datos.participantes[p.id];
+        const nIdeas = (d.ideas || []).filter(Boolean).length;
+        return `<tr><td><b>${esc(p.nombre)}</b><br><span class="ayuda">${nIdeas} ideas · talla ${esc(d.talla || "?")}</span></td>
+          <td><button class="btn-mini" data-quitar="${esc(p.id)}">Quitar</button></td></tr>`;
+      }).join("") || `<tr><td>Nadie todavía.</td><td></td></tr>`}</table>
+      ${CONFIG.exclusiones.length ? `<p class="ayuda" style="margin-top:12px">Exclusiones activas: ${CONFIG.exclusiones.map(par => esc(par.join(" ↔ "))).join(", ")}</p>` : ""}
+      <div class="aviso" style="margin:16px 0">Al hacer el sorteo se cierran las inscripciones. Asegúrate de que ya estén todos los que van a jugar.</div>
+      <button class="cta ancho" id="a-sortear" ${puede ? "" : "disabled"}>${puede ? "Cerrar inscripciones y hacer el sorteo" : `Se necesitan mínimo ${CONFIG.minimo} personas`}</button>`);
+
+    $$("[data-quitar]", c).forEach(b => dosToques(b, "¿Seguro?", async () => {
+      await almacen.guardar("participantes/" + b.dataset.quitar, null);
+      panelAdmin(clave);
+    }));
+
+    const bs = $("#a-sortear", c);
+    if (puede) dosToques(bs, "Toca otra vez para confirmar", async () => {
+      bs.textContent = "Sorteando y cifrando…";
+      try {
+        await hacerSorteo(clave);
+        panelAdmin(clave);
+      } catch (err) { bs.disabled = false; bs.textContent = "Cerrar inscripciones y hacer el sorteo"; mostrarError(c, err.message); }
+    });
+    return;
+  }
+
+  const c = abrirModal("Panel del organizador", `
+    <p>Sorteo hecho el <b>${new Date(estado.datos.sorteo.fecha).toLocaleString("es-CO")}</b> con ${enSorteo().length} personas.</p>
+    <button class="cta sec ancho" id="a-ver">Ver la lista completa (solo tú)</button>
+    <div id="a-lista" style="margin-top:14px"></div>
+    <hr style="border:0;border-top:1px dashed var(--linea);margin:20px 0">
+    <p class="ayuda">Si hubo un error (alguien faltó o sobra), puedes borrar el sorteo: se reabren las inscripciones y luego lo vuelves a hacer.</p>
+    <button class="cta peligro ancho" id="a-borrar">Borrar el sorteo y reabrir inscripciones</button>`);
+
+  $("#a-ver", c).addEventListener("click", async () => {
+    try {
+      const mapa = JSON.parse(await descifrarTexto(clave, estado.datos.sorteo.respaldo));
+      const nom = id => estado.datos.participantes?.[id]?.nombre || id;
+      $("#a-lista", c).innerHTML = `<table class="tabla-adm">${Object.entries(mapa)
+        .sort((a, b) => nom(a[0]).localeCompare(nom(b[0]), "es"))
+        .map(([de, para]) => `<tr><td>${esc(nom(de))}</td><td>→ <b>${esc(nom(para))}</b></td></tr>`).join("")}</table>`;
+    } catch { mostrarError(c, "No se pudo abrir la copia del sorteo con esta clave."); }
+  });
+  dosToques($("#a-borrar", c), "Toca otra vez para borrarlo", async () => {
+    await almacen.guardar("sorteo", null);
+    panelAdmin(clave);
+  });
+}
+
+async function hacerSorteo(claveAdmin) {
+  const ids = inscritos().map(p => p.id);
+  if (ids.length < CONFIG.minimo) throw new Error(`Se necesitan mínimo ${CONFIG.minimo} personas.`);
+  if (sorteoHecho()) throw new Error("El sorteo ya está hecho.");
+  const mapa = armarSorteo(ids, CONFIG.exclusiones);
+  const asignaciones = {};
+  for (const [quien, aQuien] of Object.entries(mapa)) {
+    asignaciones[quien] = await cifrarConPublica(estado.datos.participantes[quien].publica, aQuien);
+  }
+  await almacen.guardar("sorteo", {
+    fecha: Date.now(),
+    asignaciones,
+    respaldo: await cifrarTexto(claveAdmin, JSON.stringify(mapa))
+  });
+}
+
+/* ==========================================================================
+   12. NAVEGACIÓN Y ARRANQUE
+   ========================================================================== */
+$$(".tab").forEach(b => b.addEventListener("click", () => {
+  $$(".tab").forEach(o => o.setAttribute("aria-selected", String(o === b)));
+  ["inicio", "deseos", "sorteo"].forEach(t => $("#panel-" + t).hidden = (t !== b.dataset.tab));
+}));
+
+function ocultarRevelado() { clearTimeout(temporizadorRuleta); cerrarModal(); }
+
+const acciones = { "abrir-registro": abrirRegistro, "editar-mios": abrirEdicion,
+  "ver-mio": abrirVerMio, "abrir-admin": abrirAdmin, "ocultar": ocultarRevelado };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-action]"); if (!b || b.disabled) return;
+  acciones[b.dataset.action]?.();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.matches?.(".persona.hueco")) abrirRegistro();
+});
+
+almacen.alCambiar(d => {
+  estado.datos = { participantes: {}, sorteo: null, admin: null, ...d };
+  if (!estado.datos.participantes) estado.datos.participantes = {};
+  pintarTodo();
+  $("#estadoConexion").textContent = almacen.usaFirebase ? "Conectado en vivo" : "Modo demo (solo este navegador)";
+});
+
+if (!almacen.usaFirebase) {
+  $("#banner").innerHTML = `<div class="banner-demo">Modo demo: los datos solo viven en este navegador. Pega tu configuración de Firebase en el archivo.</div>`;
+}
+
+pintarFijos();
+pintarTodo();
+almacen.iniciar().catch(err => {
+  $("#estadoConexion").textContent = "Error de conexión";
+  $("#banner").innerHTML = `<div class="banner-demo">No se pudo conectar con Firebase: ${esc(err.message)}</div>`;
+});
+
+</script>
+</body>
+</html>
