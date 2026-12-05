@@ -190,11 +190,11 @@
 <header class="cielo">
   <div class="envoltura">
     <span class="sello" id="selloDia">✦ Novena de Navidad</span>
-    <h1>Amigo secreto <em>Navideño</em></h1>
+    <h1>Amigo secreto <em>de novena</em></h1>
     <p class="sub-hero">Inscríbete con tu nombre, deja tu lista de deseos y espera el sorteo. Nadie sabe a quién le tocó quién hasta que llegue la noche.</p>
     <div class="datos-evento">
-      <div class="dato"><small>Cuándo</small><b id="datoFecha">24 de diciembre</b></div>
-      <div class="dato"><small>Dónde</small><b id="datoLugar">Casa de Diego</b></div>
+      <div class="dato"><small>Cuándo</small><b id="datoFecha">Sábado 19 de diciembre</b></div>
+      <div class="dato"><small>Dónde</small><b id="datoLugar">Casa de Michael</b></div>
       <div class="dato" id="datoPresupuestoCaja"><small>Presupuesto</small><b id="datoPresupuesto">Por acordar</b></div>
     </div>
   </div>
@@ -299,11 +299,11 @@ const CONFIG = {
   sala: "novena-2026",
 
   // Fecha y hora del intercambio (formato ISO, -05:00 es Colombia).
-  fechaIntercambio: "2026-12-24T19:00:00-05:00",
+  fechaIntercambio: "2026-12-19T19:00:00-05:00",
   mostrarHora: true,
 
-  lugar: "Casa de Diego",
-  evento: "Amigo Secreto Navideño",
+  lugar: "Casa de Michael",
+  evento: "Novena de Navidad",
 
   // Ej: "$50.000". Si lo dejas vacío, la página dice "Por acordar".
   presupuesto: "$40.000 a $60.000",
@@ -744,7 +744,9 @@ function abrirRegistro() {
 }
 
 function selectorPersonas(id, lista) {
-  return `<select id="${id}">${lista.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join("")}</select>`;
+  return `<select id="${id}" required>
+    <option value="" selected disabled>— Elige tu nombre —</option>
+    ${lista.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join("")}</select>`;
 }
 
 function abrirEdicion() {
@@ -758,6 +760,8 @@ function abrirEdicion() {
 
   const entrar = async () => {
     const id = $("#e-quien", c).value, clave = $("#e-clave", c).value;
+    if (!id) return mostrarError(c, "Primero elige tu nombre en la lista.");
+    if (!clave) return mostrarError(c, "Escribe tu clave.");
     const d = estado.datos.participantes[id];
     const btn = $("#e-entrar", c); btn.disabled = true; btn.textContent = "Revisando…";
     try { await descifrarBytes(clave, d.privada); }
@@ -794,13 +798,16 @@ function abrirVerMio() {
   if (!sorteoHecho()) return;
   const lista = enSorteo();
   const c = abrirModal("Ver mi amigo secreto", `
-    <div class="campo"><label for="v-quien">¿Quién eres?</label>${selectorPersonas("v-quien", lista)}</div>
-    <div class="campo"><label for="v-clave">Tu clave</label><input type="password" id="v-clave" autocomplete="current-password"></div>
     <div class="aviso" style="margin-bottom:16px">Ábrelo en tu propio celular, sin nadie mirando por encima del hombro.</div>
+    <div class="campo"><label for="v-quien">1. Elige tu nombre</label>${selectorPersonas("v-quien", lista)}</div>
+    <div class="campo"><label for="v-clave">2. Escribe tu clave <span class="ayuda">La que creaste al inscribirte.</span></label><input type="password" id="v-clave" autocomplete="current-password"></div>
+    <label style="display:block;font-weight:600;margin-bottom:5px">3. Gira la ruleta para ver a quién te tocó</label>
     <button class="cta oro ancho" id="v-girar">Girar la ruleta</button>`);
 
   const girar = async () => {
     const id = $("#v-quien", c).value, clave = $("#v-clave", c).value;
+    if (!id) return mostrarError(c, "Primero elige tu nombre en la lista.");
+    if (!clave) return mostrarError(c, "Escribe tu clave para poder girar la ruleta.");
     const yo = estado.datos.participantes[id];
     const cifrado = estado.datos.sorteo.asignaciones[id];
     if (!yo) return mostrarError(c, "Tu inscripción no aparece. Habla con el organizador.");
